@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Type,
   AlignLeft,
@@ -13,6 +12,8 @@ import {
   Copy,
 } from 'lucide-react';
 import type { FormComponent } from '../types';
+import type { DraggableAttributes } from '@dnd-kit/core';
+import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities';
 
 const IconMap: Record<string, React.FC<{ className?: string; size?: number }>> = {
   Type,
@@ -142,15 +143,13 @@ interface FormComponentItemProps {
   index: number;
   isSelected: boolean;
   isDragging: boolean;
-  listeners: ReturnType<typeof useSortable>['listeners'];
-  attributes: ReturnType<typeof useSortable>['attributes'];
-  setNodeRef: ReturnType<typeof useSortable>['setNodeRef'];
+  listeners: SyntheticListenerMap | undefined;
+  attributes: DraggableAttributes;
+  setNodeRef: (node: HTMLElement | null) => void;
   onSelect: () => void;
   onDelete: () => void;
   onDuplicate: () => void;
 }
-
-import { useSortable } from '@dnd-kit/sortable';
 
 const FormComponentItem: React.FC<FormComponentItemProps> = ({
   component,
